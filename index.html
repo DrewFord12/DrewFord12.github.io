@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drew — data science portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a university data science student. The hero is a live k-means clustering canvas where visitors click to drop data points and watch clusters re-form. Below are about, projects and contact sections in a stark black, white, concrete and safety-yellow style, with a floating AI chat assistant button. Similar to a developer portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eceae4);--mute:light-dark(#5b5b57,#a3a29c);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#111,#eceae4);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:700;text-decoration:none;font-size:18px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--plane);outline:none}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top">Drew</a>
+  <nav><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{padding:0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(640px,82vh)}
+.intro{padding:clamp(40px,6vw,72px) clamp(0px,3vw,40px) 40px 0;display:flex;flex-direction:column;justify-content:flex-end;gap:20px}
+.intro h1{font-size:clamp(36px,5.2vw,52px)}
+.intro p{margin:0;max-width:44ch;color:var(--mute);font-size:17px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);text-decoration:none;font-weight:500;background:none;color:inherit;font:inherit;cursor:pointer}
+.btn.y{background:var(--y);color:#111;border-color:#111}
+.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.lab{position:relative;background:var(--plane);border-left:1px solid var(--line);display:flex;flex-direction:column}
+#km{flex:1;width:100%;min-height:360px;display:block;cursor:crosshair;touch-action:manipulation}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:14px}
+.bar .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar button,.bar select{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.bar button:focus-visible,.bar select:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.cap{position:absolute;top:14px;left:16px;font-size:13px;background:var(--bg);padding:4px 8px;border:1px solid var(--line)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding:0}.intro{padding:40px 16px 32px}.lab{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div class="intro">
+    <h1>Hi, I'm Drew. I turn messy data into clear answers.</h1>
+    <p>Data science student at UConn and member of the UConn Data Science Club. I like building models, dashboards and small tools that make a number easier to trust.</p>
+    <div class="btns"><a class="btn y" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="lab">
+    <span class="cap">Live k-means. Click to add points.</span>
+    <canvas id="km" aria-label="Interactive k-means clustering demo. Click or tap to add data points."></canvas>
+    <div class="bar">
+      <span id="stat">Iteration 0 · 0 points</span>
+      <div class="ctl">
+        <label for="k" class="note">Clusters</label>
+        <select id="k"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+        <button id="step">Step</button>
+        <button id="run">Run</button>
+        <button id="reset">New data</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.about p{margin:0 0 16px;max-width:65ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.facts div{background:var(--bg);padding:18px}
+.facts b{display:block;font-size:20px;font-weight:500}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:0}}
+</style>
+<section id="about"><div class="wrap about">
+  <h2>About</h2>
+  <div>
+    <p>I'm studying at the University of Connecticut, where I spend my time somewhere between statistics, programming and the question every dataset eventually asks: "so what?"</p>
+    <p>I'm drawn to projects where the analysis actually changes a decision: predicting something useful, finding the pattern hiding in a spreadsheet, or building a page that lets someone explore the data themselves. Outside class I'm active in the UConn Data Science Club and pick up new tools at campus workshops.</p>
+    <div class="facts">
+      <div><b>UConn</b><span>Storrs, Connecticut</span></div>
+      <div><b>Data science</b><span>Focus area</span></div>
+      <div><b>Open to</b><span>Internships and research</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--plane);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:150px;border-bottom:1px solid var(--line)}
+.card .b{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;border:1px solid var(--line);padding:2px 8px}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.whead h2{margin:0}
+</style>
+<section id="work"><div class="wrap">
+  <div class="whead"><h2>Selected work</h2></div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+
+<style>
+#contact{background:#111;color:#eceae4}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+#contact h2{font-size:clamp(32px,5vw,52px);margin:0}
+#contact p{color:#a3a29c;max-width:46ch}
+.links{display:flex;flex-direction:column;border-top:1px solid #eceae4}
+.links a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #444;text-decoration:none;font-size:18px}
+.links a span{color:#a3a29c;font-size:15px;overflow-wrap:anywhere;text-align:right}
+.links a:hover b,.links a:focus-visible b{background:var(--y);color:#111;outline:none}
+@media(max-width:820px){#contact .wrap{grid-template-columns:1fr}}
+footer{background:#111;color:#a3a29c;border-top:1px solid #444;font-size:14px}
+footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section id="contact"><div class="wrap">
+  <div>
+    <h2>Let's build something with data.</h2>
+    <p>Looking for internships, research spots and club projects. Fastest way to reach me is email.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:mrdrewster23@gmail.com"><b>Email</b><span>mrdrewster23@gmail.com</span></a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Drew</span><span>Built with help from AI</span></div></footer>
+
+<script>
+{
+const projects=[
+ {t:'NBA game stats breakdown',d:'Analyzed the stats from an NBA game to see what really decided it: who drove the scoring, how the teams compared, and which numbers told the story.',tags:['Sports analytics','Data analysis'],c:'bars'},
+ {t:'Interactive k-means demo',d:'The clustering demo at the top of this page. Click to add data points and watch the algorithm group them in real time, one iteration at a time.',tags:['JavaScript','Clustering','Visualization'],c:'dots'}
+];
+const mini=k=>{
+ if(k==='line'){let p='';for(let i=0;i<=20;i++){const y=95-40*Math.sin(i/3)-i*1.6;p+=(i?'L':'M')+(i*20)+','+y.toFixed(1)}return `<svg viewBox="0 0 400 150" preserveAspectRatio="none"><rect width="400" height="150" fill="var(--plane)"/><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="400" cy="63" r="6" fill="#ffe600" stroke="#111"/></svg>`}
+ if(k==='bars'){const v=[70,40,95,55,30,80,60];return `<svg viewBox="0 0 400 150" preserveAspectRatio="none"><rect width="400" height="150" fill="var(--plane)"/>${v.map((h,i)=>`<rect x="${30+i*52}" y="${140-h}" width="32" height="${h}" fill="${i===2?'#ffe600':'var(--ink)'}" stroke="var(--ink)"/>`).join('')}</svg>`}
+ let s='';let r=7;const C=[[90,60],[210,100],[320,50]];C.forEach((c,j)=>{for(let i=0;i<14;i++){r=(r*9301+49297)%233280;const a=r/233280*6.28;r=(r*9301+49297)%233280;const d=r/233280*32;s+=`<circle cx="${(c[0]+Math.cos(a)*d*1.4).toFixed(1)}" cy="${(c[1]+Math.sin(a)*d).toFixed(1)}" r="4" fill="${j===1?'#ffe600':'var(--ink)'}" stroke="var(--ink)"/>`}});return `<svg viewBox="0 0 400 150"><rect width="400" height="150" fill="var(--plane)"/>${s}</svg>`
+};
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card">${mini(p.c)}<div class="b"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></article>`).join('');
+
+
+// k-means
+const cv=document.getElementById('km'),ctx=cv.getContext('2d'),stat=document.getElementById('stat'),kSel=document.getElementById('k'),runB=document.getElementById('run');
+let pts=[],cents=[],it=0,timer=null,W=0,H=0;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fills=()=>['#ffe600',css('--ink')||'#111','#ffffff','#8a8a85','#3b5bdb'];
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;const oW=W,oH=H;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(oW&&oH){pts.forEach(p=>{p.x*=W/oW;p.y*=H/oH});cents.forEach(c=>{c.x*=W/oW;c.y*=H/oH})}draw()}
+function gauss(){return Math.sqrt(-2*Math.log(Math.random()||1e-9))*Math.cos(6.283*Math.random())}
+function data(){pts=[];const n=3+Math.floor(Math.random()*2);for(let j=0;j<n;j++){const cx=W*(.15+.7*Math.random()),cy=H*(.18+.64*Math.random()),s=Math.min(W,H)*(.05+.04*Math.random());for(let i=0;i<40;i++)pts.push({x:cx+gauss()*s,y:cy+gauss()*s,c:-1})}initC()}
+function initC(){const k=+kSel.value;cents=[];const pool=pts.slice();for(let i=0;i<k&&pool.length;i++){const p=pool.splice(Math.floor(Math.random()*pool.length),1)[0];cents.push({x:p.x,y:p.y})}while(cents.length<k)cents.push({x:Math.random()*W,y:Math.random()*H});pts.forEach(p=>p.c=-1);it=0;draw()}
+function step(){if(!pts.length)return false;let moved=false;pts.forEach(p=>{let b=0,bd=1e18;cents.forEach((c,i)=>{const d=(p.x-c.x)**2+(p.y-c.y)**2;if(d<bd){bd=d;b=i}});if(p.c!==b){p.c=b;moved=true}});cents.forEach((c,i)=>{const m=pts.filter(p=>p.c===i);if(m.length){const nx=m.reduce((a,p)=>a+p.x,0)/m.length,ny=m.reduce((a,p)=>a+p.y,0)/m.length;if(Math.abs(nx-c.x)+Math.abs(ny-c.y)>.5)moved=true;c.x=nx;c.y=ny}});it++;draw();return moved}
+function draw(){const f=fills(),ink=css('--ink')||'#111';ctx.clearRect(0,0,W,H);ctx.strokeStyle=ink;ctx.globalAlpha=.12;ctx.lineWidth=1;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H);ctx.stroke()}for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5);ctx.stroke()}ctx.globalAlpha=1;
+ pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,6.283);ctx.fillStyle=p.c<0?'transparent':f[p.c%f.length];ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.2;ctx.stroke()});
+ cents.forEach((c,i)=>{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.PI/4);ctx.fillStyle=f[i%f.length];ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.fillRect(-9,-9,18,18);ctx.strokeRect(-9,-9,18,18);ctx.restore()});
+ stat.textContent=`Iteration ${it} · ${pts.length} points · ${cents.length} centroids`}
+function stop(){clearInterval(timer);timer=null;runB.textContent='Run'}
+function run(){if(timer){stop();return}runB.textContent='Pause';timer=setInterval(()=>{if(!step()){stop();stat.textContent+=' · converged'}},450)}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let i=0;i<6;i++)pts.push({x:x+gauss()*10,y:y+gauss()*10,c:-1});draw();if(!timer)run()});
+document.getElementById('step').addEventListener('click',()=>{stop();step()});
+runB.addEventListener('click',run);
+document.getElementById('reset').addEventListener('click',()=>{stop();data()});
+kSel.addEventListener('change',()=>{stop();initC()});
+const ro=new ResizeObserver(size);ro.observe(cv);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+size();data();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(run,700);
+}
+</script>
+<script src="chat.js"></script>
+</body>
+</html>
